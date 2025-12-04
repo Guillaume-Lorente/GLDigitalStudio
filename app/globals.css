@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+/* Couleurs de base pour le fond + texte global */
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+/* Design tokens Tailwind (v4, configless) */
+@theme inline {
+  /* Couleurs globales */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  /* 🎨 Palette GL Digital Studio */
+  --color-brand-primary: #2563eb; /* bleu principal */
+  --color-brand-primary-soft: #eff6ff; /* bleu très clair pour les fonds */
+  --color-brand-accent: #0ea5e9; /* turquoise pour les accents */
+  --color-brand-bg: #f3f4f6; /* gris très clair */
+  --color-brand-text: #374151; /* texte principal */
+  --color-brand-text-soft: #6b7280; /* texte secondaire */
+
+  /* Typos */
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* Mode sombre (tu pourras adapter plus tard si tu veux) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+/* Style global du body */
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@utility animate-fade-up {
+  animation: fade-up 0.6s ease-out both;
+}
